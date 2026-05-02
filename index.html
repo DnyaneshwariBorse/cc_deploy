@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PICT – College Website</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* ===== GENERAL ===== */
+        body {
+            background: #111;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .section-title {
+            border-bottom: 3px solid #0d6efd;
+            display: inline-block;
+            margin-bottom: 20px
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background: #0d3bfd;
+            padding: 5px
+        }
+
+        .top-bar a {
+            margin-left: 15px;
+            font-size: 14px
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: #000;
+            text-align: center;
+            padding: 20px
+        }
+
+        header h1 {
+            color: #6fa8ff;
+            font-size: 32px
+        }
+
+        header p {
+            color: #ff4d4d
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: #2563eb
+        }
+
+        .nav-link.active {
+            color: #ffc107 !important
+        }
+
+        /* ===== NOTICE BOARD ===== */
+        .notice-board {
+            background: #000;
+            padding: 20px;
+            border-radius: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: #000;
+            color: #fff;
+            border: 1px solid #333
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #000;
+            padding: 20px;
+            text-align: center
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar text-end pe-4">
+        <a href="#">Useful Links</a>
+        <a href="#">Website Feedback</a>
+        <a href="#">PICT MIS Login</a>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <h4>Society for Computer Technology and Research's</h4>
+        <h1>PUNE INSTITUTE OF COMPUTER TECHNOLOGY</h1>
+        <p>(An Autonomous Institute affiliated to Savitribai Phule Pune University)</p>
+    </header>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">PICT</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#departments">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#placements">Placements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#rankers">Rankers</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME / NOTICE -->
+    <section id="home" class="container my-5">
+        <h2 class="section-title">Notices / Announcements</h2>
+        <div class="notice-board">
+            <ul>
+                <li>RTL to GDSII Workshop – Feb 2026</li>
+                <li>50 Hours Certificate Course on STM32</li>
+                <li>AI Engineering Masterclass – Python, ML, GenAI</li>
+                <li>Commencement of Semester – AY 2025–26</li>
+                <li>Scholarship / Freeship Reminder</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container my-5">
+        <h2 class="section-title">About Institute</h2>
+        <p>
+            PICT is a premier engineering institute known for academic excellence,
+            industry-oriented education, innovation, research, and exceptional placement record.
+        </p>
+    </section>
+
+    <!-- DEPARTMENTS -->
+    <section id="departments" class="container my-5">
+        <h2 class="section-title">Departments</h2>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card p-3">Computer Engineering</div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">Information Technology</div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">Electronics & Telecom</div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">AI & DS</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLACEMENTS -->
+    <section id="placements" class="container my-5">
+        <h2 class="section-title">Placement Statistics</h2>
+
+        <div class="row">
+            <div class="col-md-6">
+                <canvas id="placementChart"></canvas>
+            </div>
+
+            <div class="col-md-6">
+                <ul>
+                    <li>Highest Package: <b>₹43 LPA</b></li>
+                    <li>Average Package: <b>₹10.5 LPA</b></li>
+                    <li>Placement Rate: <b>98%</b></li>
+                    <li>Top Recruiters: Google, Microsoft, Amazon, NVIDIA</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- RANKERS -->
+    <section id="rankers" class="container my-5">
+        <h2 class="section-title">University Rank Holders</h2>
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card p-3 text-center">
+                    <h5>Madhura Pawar</h5>
+                    <p>COMP – Rank 1<br>SGPA 9.64</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card p-3 text-center">
+                    <h5>Yash Patwardhan</h5>
+                    <p>FE – Rank 1<br>SGPA 9.86</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card p-3 text-center">
+                    <h5>Pratik Agarwal</h5>
+                    <p>COMP – Rank 1<br>SGPA 10</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card p-3 text-center">
+                    <h5>Sourabh Badgujar</h5>
+                    <p>IT – Rank 1<br>SGPA 10</p>
+                </div>
+            </div>
+        </div>
+
+        <br>
+        <h5 class="mt-4">Rank Distribution Analysis</h5>
+        <canvas id="rankChart"></canvas>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 PICT | Academic Project | Frontend Only</p>
+    </footer>
+
+    <!-- BOOTSTRAP -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- CHARTS -->
+    <script>
+        new Chart(document.getElementById("placementChart"), {
+            type: "bar",
+            data: {
+                labels: ["COMP", "IT", "ENTC", "AI&DS"],
+                datasets: [{
+                    label: "Average Package (LPA)",
+                    data: [11, 10, 9, 8],
+                    backgroundColor: "#0d6efd"
+                }]
+            }
+        });
+
+        new Chart(document.getElementById("rankChart"), {
+            type: "pie",
+            data: {
+                labels: ["COMP", "IT", "ENTC", "FE"],
+                datasets: [{
+                    data: [40, 30, 20, 10],
+                    backgroundColor: ["#0d6efd", "#20c997", "#ffc107", "#dc3545"]
+                }]
+            }
+        });
+    </script>
+
+</body>
+
+</html>
